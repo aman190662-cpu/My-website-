@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shiwant Arya | Study Zone</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#030712;
+    color:white;
+    overflow-x:hidden;
+}
+
+
+/* =========================
+   BACKGROUND
+========================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(
+        circle at 20% 20%,
+        rgba(0,238,255,.13),
+        transparent 30%
+    ),
+    radial-gradient(
+        circle at 80% 70%,
+        rgba(124,58,237,.13),
+        transparent 30%
+    );
+
+    z-index:-5;
+}
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-4;
+
+    background-image:
+    radial-gradient(
+        white 1px,
+        transparent 1px
+    );
+
+    background-size:70px 70px;
+
+    opacity:.35;
+
+    animation:
+    starsMove 20s linear infinite;
+}
+
+@keyframes starsMove{
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(70px);
+    }
+}
+
+
+/* GLOW */
+
+.glow{
+    position:fixed;
+
+    width:300px;
+    height:300px;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    z-index:-3;
+}
+
+.glow-one{
+    background:#00eaff;
+
+    top:-120px;
+    left:-100px;
+
+    opacity:.25;
+
+    animation:
+    glowMove 8s infinite alternate;
+}
+
+.glow-two{
+    background:#7c3aed;
+
+    bottom:-150px;
+    right:-100px;
+
+    opacity:.2;
+
+    animation:
+    glowMove 10s infinite alternate-reverse;
+}
+
+@keyframes glowMove{
+
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(100px,50px);
+    }
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+header{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    padding:18px 7%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:
+    rgba(3,7,18,.70);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:
+    1px solid
+    rgba(0,238,255,.15);
+
+    z-index:1000;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:#00eaff;
+
+    text-shadow:
+    0 0 15px #00eaff;
+}
+
+nav a{
+    color:#aaa;
+    text-decoration:none;
+
+    margin-left:20px;
+
+    font-size:14px;
+
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#00eaff;
+
+    text-shadow:
+    0 0 10px #00eaff;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:
+    120px 20px 70px;
+
+    position:relative;
+}
+
+.hero-content{
+    max-width:850px;
+
+    animation:
+    heroAppear 1.5s ease;
+}
+
+@keyframes heroAppear{
+
+    from{
+        opacity:0;
+
+        transform:
+        translateY(50px)
+        scale(.9);
+    }
+
+    to{
+        opacity:1;
+
+        transform:
+        translateY(0)
+        scale(1);
+    }
+}
+
+
+/* PROFILE */
+
+.profile-ring{
+    width:125px;
+    height:125px;
+
+    margin:
+    0 auto 25px;
+
+    padding:4px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        45deg,
+        #00eaff,
+        #7c3aed,
+        #00eaff
+    );
+
+    background-size:300%;
+
+    animation:
+    ringMove 4s linear infinite;
+}
+
+@keyframes ringMove{
+
+    0%{
+        background-position:0%;
+        transform:rotate(0deg);
+    }
+
+    50%{
+        background-position:100%;
+    }
+
+    100%{
+        background-position:0%;
+        transform:rotate(360deg);
+    }
+}
+
+.profile{
+    width:100%;
+    height:100%;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#07111f;
+
+    font-size:32px;
+
+    font-weight:900;
+
+    color:#00eaff;
+
+    text-shadow:
+    0 0 20px #00eaff;
+}
+
+
+/* WELCOME */
+
+.welcome{
+    color:#00eaff;
+
+    font-size:13px;
+
+    letter-spacing:4px;
+
+    margin-bottom:20px;
+}
+
+
+/* NAME */
+
+.hero h1{
+    font-size:
+    clamp(45px,10vw,90px);
+
+    letter-spacing:
+    clamp(3px,1vw,10px);
+
+    line-height:1;
+
+    color:white;
+}
+
+.hero h1 span{
+    color:#00eaff;
+
+    text-shadow:
+    0 0 15px #00eaff,
+    0 0 50px #0077ff;
+
+    animation:
+    neon 2s infinite alternate;
+}
+
+@keyframes neon{
+
+    from{
+        text-shadow:
+        0 0 10px #00eaff;
+    }
+
+    to{
+        text-shadow:
+        0 0 30px #00eaff,
+        0 0 70px #0077ff;
+    }
+}
+
+
+/* TYPING */
+
+.hero h2{
+    margin-top:25px;
+
+    height:35px;
+
+    color:#aaa;
+
+    font-size:22px;
+}
+
+#typing{
+    color:white;
+
+    border-right:
+    2px solid #00eaff;
+
+    padding-right:5px;
+
+    animation:
+    cursor .7s infinite;
+}
+
+@keyframes cursor{
+
+    50%{
+        border-color:transparent;
+    }
+}
+
+.hero-text{
+    margin-top:20px;
+
+    color:#aaa;
+
+    font-size:16px;
+}
+
+
+/* BUTTONS */
+
+.buttons{
+    margin-top:35px;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:
+    13px 24px;
+
+    border-radius:30px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.primary{
+    color:#001018;
+
+    background:#00eaff;
+
+    box-shadow:
+    0 0 25px
+    rgba(0,238,255,.5);
+}
+
+.secondary{
+    color:white;
+
+    border:
+    1px solid #00eaff;
+
+    background:
+    rgba(0,238,255,.05);
+}
+
+.btn:hover{
+    transform:
+    translateY(-5px)
+    scale(1.05);
+}
+
+
+/* SCROLL */
+
+.scroll{
+    position:absolute;
+
+    bottom:25px;
+
+    color:#666;
+
+    font-size:12px;
+
+    animation:
+    scrollBounce 1.5s infinite;
+}
+
+@keyframes scrollBounce{
+
+    50%{
+        transform:translateY(8px);
+    }
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section{
+    max-width:1100px;
+
+    margin:auto;
+
+    padding:
+    100px 7%;
+}
+
+.small-title{
+    text-align:center;
+
+    color:#00eaff;
+
+    font-size:12px;
+
+    letter-spacing:4px;
+
+    margin-bottom:15px;
+}
+
+.section-title{
+    text-align:center;
+
+    font-size:
+    clamp(30px,5vw,48px);
+
+    margin-bottom:40px;
+}
+
+.section-title span{
+    color:#00eaff;
+
+    text-shadow:
+    0 0 20px #00eaff;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.glass-card{
+    padding:35px;
+
+    border-radius:25px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid
+    rgba(0,238,255,.2);
+
+    backdrop-filter:
+    blur(15px);
+
+    text-align:center;
+
+    box-shadow:
+    0 0 40px
+    rgba(0,238,255,.08);
+}
+
+.glass-card p{
+    color:#aaa;
+
+    line-height:1.8;
+
+    font-size:17px;
+}
+
+.quote{
+    margin-top:25px;
+
+    color:#00eaff;
+
+    font-size:20px;
+
+    font-weight:bold;
+}
+
+
+/* =========================
+   GOALS
+========================= */
+
+.cards{
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+}
+
+.goal-card{
+    padding:30px 22px;
+
+    border-radius:22px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid
+    rgba(0,238,255,.15);
+
+    transition:.4s;
+
+    overflow:hidden;
+
+    position:relative;
+}
+
+.goal-card:hover{
+    transform:
+    translateY(-10px);
+
+    border-color:#00eaff;
+
+    box-shadow:
+    0 0 30px
+    rgba(0,238,255,.15);
+}
+
+.icon{
+    font-size:40px;
+
+    margin-bottom:15px;
+}
+
+.goal-card h3{
+    margin-bottom:10px;
+}
+
+.goal-card p{
+    color:#888;
+
+    line-height:1.6;
+
+    margin-bottom:20px;
+}
+
+
+/* PROGRESS */
+
+.progress{
+    height:6px;
+
+    border-radius:10px;
+
+    background:#18202d;
+
+    overflow:hidden;
+
+    margin-bottom:8px;
+}
+
+.progress div{
+    height:100%;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00eaff,
+        #7c3aed
+    );
+
+    box-shadow:
+    0 0 15px #00eaff;
+
+    border-radius:10px;
+
+    animation:
+    progressLoad 2s ease;
+}
+
+@keyframes progressLoad{
+
+    from{
+        width:0 !important;
+    }
+}
+
+.goal-card small{
+    color:#777;
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+.timer-section{
+    text-align:center;
+}
+
+.timer-card{
+    max-width:550px;
+
+    margin:auto;
+
+    padding:40px 20px;
+
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,.05);
+
+    border:
+    1px solid
+    rgba(0,238,255,.2);
+
+    box-shadow:
+    0 0 40px
+    rgba(0,238,255,.08);
+}
+
+#time{
+    font-size:
+    clamp(55px,12vw,90px);
+
+    font-weight:bold;
+
+    color:#00eaff;
+
+    text-shadow:
+    0 0 25px #00eaff;
+
+    letter-spacing:5px;
+}
+
+.timer-card p{
+    color:#777;
+
+    margin:
+    10px 0 25px;
+}
+
+.timer-buttons{
+    display:flex;
+
+    justify-content:center;
+
+    gap:10px;
+
+    flex-wrap:wrap;
+}
+
+.timer-buttons button,
+.motivation button{
+
+    border:none;
+
+    padding:
+    11px 18px;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    background:#00eaff;
+
+    color:#001018;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.timer-buttons button:hover,
+.motivation button:hover{
+
+    transform:
+    translateY(-3px)
+    scale(1.05);
+
+    box-shadow:
+    0 0 20px #00eaff;
+}
+
+
+/* =========================
+   MOTIVATION
+========================= */
+
+.motivation{
+    text-align:center;
+
+    padding:
+    50px 25px;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(0,238,255,.08),
+        rgba(124,58,237,.08)
+    );
+
+    border:
+    1px solid
+    rgba(0,238,255,.2);
+}
+
+.quote-symbol{
+    font-size:70px;
+
+    line-height:.5;
+
+    color:#00eaff;
+
+    text-shadow:
+    0 0 20px #00eaff;
+}
+
+#quote{
+    font-size:22px;
+
+    color:#ddd;
+
+    margin:
+    25px auto;
+
+    min-height:35px;
+
+    transition:.4s;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    text-align:center;
+
+    padding:
+    60px 20px 30px;
+
+    border-top:
+    1px solid
+    rgba(0,238,255,.1);
+
+    color:#777;
+}
+
+.footer-logo{
+    font-size:25px;
+
+    color:#00eaff;
+
+    font-weight:bold;
+
+    letter-spacing:4px;
+
+    text-shadow:
+    0 0 15px #00eaff;
+
+    margin-bottom:15px;
+}
+
+footer .line{
+    width:100px;
+
+    height:2px;
+
+    margin:
+    20px auto;
+
+    background:#00eaff;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:750px){
+
+    header{
+        padding:
+        15px 5%;
+    }
+
+    nav a{
+        margin-left:8px;
+
+        font-size:11px;
+    }
+
+    .logo{
+        font-size:16px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .welcome{
+        font-size:10px;
+
+        letter-spacing:2px;
+    }
+
+    .hero h2{
+        font-size:18px;
+    }
+
+    .section{
+        padding:
+        80px 5%;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- BACKGROUND -->
+
+<div class="stars"></div>
+
+<div class="glow glow-one"></div>
+
+<div class="glow glow-two"></div>
+
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+        SHIWANT<span>✦</span>
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#goals">Goals</a>
+
+        <a href="#timer">Timer</a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     HOME
+========================= -->
+
+<section
+id="home"
+class="hero">
+
+    <div class="hero-content">
+
+        <div class="profile-ring">
+
+            <div class="profile">
+                SA
+            </div>
+
+        </div>
+
+
+        <p class="welcome">
+            ✦ WELCOME TO MY DIGITAL WORLD ✦
+        </p>
+
+
+        <h1>
+            SHIWANT <span>ARYA</span>
+        </h1>
+
+
+        <h2>
+            <span id="typing"></span>
+        </h2>
+
+
+        <p class="hero-text">
+            सीखो • मेहनत करो • अपने सपनों को हकीकत बनाओ
+        </p>
+
+
+        <div class="buttons">
+
+            <a
+            href="#goals"
+            class="btn primary">
+
+                🚀 My Goals
+
+            </a>
+
+
+            <a
+            href="#timer"
+            class="btn secondary">
+
+                📚 Study Now
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="scroll">
+        ↓ Scroll to explore ↓
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section
+id="about"
+class="section">
+
+    <p class="small-title">
+        ✦ ABOUT ME ✦
+    </p>
+
+
+    <h2 class="section-title">
+
+        Welcome to
+        <span>Shiwant Arya</span>
+
+    </h2>
+
+
+    <div class="glass-card">
+
+        <p>
+
+            यह मेरी personal study website है।
+            यहाँ मेरा focus learning, discipline,
+            consistency और अपने goals को achieve
+            करने पर है।
+
+        </p>
+
+
+        <div class="quote">
+
+            “आज की मेहनत ही कल की पहचान बनेगी।”
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     GOALS
+========================= -->
+
+<section
+id="goals"
+class="section">
+
+    <p class="small-title">
+        ✦ MY TARGETS ✦
+    </p>
+
+
+    <h2 class="section-title">
+
+        Dreams →
+        <span>Goals</span>
+        → Success
+
+    </h2>
+
+
+    <div class="cards">
+
+
+        <div class="goal-card">
+
+            <div class="icon">
+                📚
+            </div>
+
+            <h3>
+                Strong Concepts
+            </h3>
+
+            <p>
+                हर concept को समझकर पढ़ना।
+            </p>
+
+            <div class="progress">
+
+                <div
+                style="width:75%">
+                </div>
+
+            </div>
+
+            <small>
+                75% Progress
+            </small>
+
+        </div>
+
+
+
+        <div class="goal-card">
+
+            <div class="icon">
+                🎯
+            </div>
+
+            <h3>
+                JEE Preparation
+            </h3>
+
+            <p>
+                रोज़ थोड़ा आगे बढ़ना।
+            </p>
+
+            <div class="progress">
+
+                <div
+                style="width:55%">
+                </div>
+
+            </div>
+
+            <small>
+                55% Progress
+            </small>
+
+        </div>
+
+
+
+        <div class="goal-card">
+
+            <div class="icon">
+                🏆
+            </div>
+
+            <h3>
+                Become Better
+            </h3>
+
+            <p>
+                कल से बेहतर आज बनाना।
+            </p>
+
+            <div class="progress">
+
+                <div
+                style="width:85%">
+                </div>
+
+            </div>
+
+            <small>
+                85% Progress
+            </small>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     TIMER
+========================= -->
+
+<section
+id="timer"
+class="section timer-section">
+
+    <p class="small-title">
+        ✦ FOCUS MODE ✦
+    </p>
+
+
+    <h2 class="section-title">
+
+        Study <span>Timer</span>
+
+    </h2>
+
+
+    <div class="timer-card">
+
+        <div id="time">
+            25:00
+        </div>
+
+        <p>
+            Focus • Study • Repeat
+        </p>
+
+
+        <div class="timer-buttons">
+
+            <button
+            onclick="startTimer()">
+
+                ▶ Start
+
+            </button>
+
+
+            <button
+            onclick="pauseTimer()">
+
+                ⏸ Pause
+
+            </button>
+
+
+            <button
+            onclick="resetTimer()">
+
+                ↻ Reset
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     MOTIVATION
+========================= -->
+
+<section class="section">
+
+    <div class="motivation">
+
+        <div class="quote-symbol">
+            “
+        </div>
+
+
+        <p id="quote">
+
+            Success is built one day
+            at a time. 🔥
+
+        </p>
+
+
+        <button
+        onclick="newQuote()">
+
+            ✨ New Motivation
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="footer-logo">
+        SHIWANT ARYA
+    </div>
+
+
+    <p>
+        Keep Learning • Keep Growing • Keep Going 🚀
+    </p>
+
+
+    <div class="line"></div>
+
+
+    <small>
+        © 2026 Shiwant Arya • Made with ❤️ & Code
+    </small>
+
+</footer>
+
+
+
+<script>
+
+
+/* =========================
+   TYPING EFFECT
+========================= */
+
+const words = [
+
+    "STUDENT 🚀",
+
+    "DREAMER ✨",
+
+    "LEARNER 📚",
+
+    "FUTURE ENGINEER ⚡"
+
+];
+
+let wordIndex = 0;
+
+let letterIndex = 0;
+
+let deleting = false;
+
+
+function typingEffect(){
+
+    const current =
+    words[wordIndex];
+
+
+    if(!deleting){
+
+        document
+        .getElementById("typing")
+        .textContent =
+        current.substring(
+            0,
+            letterIndex + 1
+        );
+
+        letterIndex++;
+
+
+        if(
+            letterIndex ===
+            current.length
+        ){
+
+            deleting = true;
+
+            setTimeout(
+                typingEffect,
+                1200
+            );
+
+            return;
+        }
+
+    }else{
+
+        document
+        .getElementById("typing")
+        .textContent =
+        current.substring(
+            0,
+            letterIndex - 1
+        );
+
+        letterIndex--;
+
+
+        if(letterIndex === 0){
+
+            deleting = false;
+
+            wordIndex++;
+
+
+            if(
+                wordIndex >=
+                words.length
+            ){
+
+                wordIndex = 0;
+
+            }
+
+        }
+
+    }
+
+
+    setTimeout(
+        typingEffect,
+        deleting ? 50 : 100
+    );
+
+}
+
+typingEffect();
+
+
+
+/* =========================
+   STUDY TIMER
+========================= */
+
+let totalSeconds =
+25 * 60;
+
+let timer = null;
+
+
+function showTime(){
+
+    let minutes =
+    Math.floor(
+        totalSeconds / 60
+    );
+
+    let seconds =
+    totalSeconds % 60;
+
+
+    minutes =
+    String(minutes)
+    .padStart(2,"0");
+
+
+    seconds =
+    String(seconds)
+    .padStart(2,"0");
+
+
+    document
+    .getElementById("time")
+    .textContent =
+    minutes + ":" + seconds;
+
+}
+
+
+function startTimer(){
+
+    if(timer !== null)
+        return;
+
+
+    timer =
+    setInterval(()=>{
+
+        if(totalSeconds > 0){
+
+            totalSeconds--;
+
+            showTime();
+
+        }else{
+
+            clearInterval(timer);
+
+            timer = null;
+
+            alert(
+                "🎉 Amazing! Your study session is complete!"
+            );
+
+        }
+
+    },1000);
+
+}
+
+
+function pauseTimer(){
+
+    clearInterval(timer);
+
+    timer = null;
+
+}
+
+
+function resetTimer(){
+
+    clearInterval(timer);
+
+    timer = null;
+
+    totalSeconds =
+    25 * 60;
+
+    showTime();
+
+}
+
+showTime();
+
+
+
+/* =========================
+   MOTIVATION
+========================= */
+
+const quotes = [
+
+    "Success is built one day at a time. 🔥",
+
+    "आज की मेहनत, कल की सफलता। 🚀",
+
+    "छोटे कदम ही बड़ी मंज़िल तक ले जाते हैं। 🎯",
+
+    "Your future needs your focus today. ⚡",
+
+    "Consistency beats motivation. 🧠",
+
+    "हार मत मानो, शुरुआत हमेशा छोटी होती है। 💪"
+
+];
+
+
+let quoteIndex = 0;
+
+
+function newQuote(){
+
+    quoteIndex++;
+
+
+    if(
+        quoteIndex >=
+        quotes.length
+    ){
+
+        quoteIndex = 0;
+
+    }
+
+
+    const quote =
+    document.getElementById("quote");
+
+
+    quote.style.opacity = "0";
+
+
+    setTimeout(()=>{
+
+        quote.textContent =
+        quotes[quoteIndex];
+
+        quote.style.opacity = "1";
+
+    },250);
+
+}
+
+</script>
+
+</body>
+</html>
